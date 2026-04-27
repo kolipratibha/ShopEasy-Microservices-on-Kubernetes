@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: order-cleanup
+  namespace: shopeasy-dev
+spec:
+  schedule: "*/1 * * * *"   # runs every 1 minute (for testing)
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          tolerations:
+          - key: "shopeasy"
+            operator: "Equal"
+            value: "restricted"
+            effect: "NoSchedule"
+            # Added affinity: nodeAffinity: Here and User Node place 
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: workload
+                    operator: In
+                    values:
+                    - backend
+
+          containers:
+            - name: cleanup
+              image: busybox
+              command:
+                - /bin/sh
+                - -c
+                - echo "Cleaning expired orders..."
+          restartPolicy: OnFailure

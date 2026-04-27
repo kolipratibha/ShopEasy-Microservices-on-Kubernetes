@@ -1,0 +1,21 @@
+# 1️⃣ Dev Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shopeasy-dev
+
+---
+
+# 2️⃣ Prod Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shopeasy-prod
+
+---
+
+# 3️⃣ Monitoring Namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring

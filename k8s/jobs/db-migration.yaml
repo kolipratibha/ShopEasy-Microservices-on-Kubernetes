@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migration
+  namespace: shopeasy-dev
+spec:
+  template:
+    spec:
+      containers:
+        - name: migration
+          image: postgres:15
+          command: ["echo", "DB Migration Done!"]
+      restartPolicy: Never

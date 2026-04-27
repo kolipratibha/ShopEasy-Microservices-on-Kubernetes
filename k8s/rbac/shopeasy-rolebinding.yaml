@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: shopeasy-rolebinding
+  namespace: shopeasy-dev
+
+subjects:
+- kind: ServiceAccount
+  name: shopeasy-serviceaccount
+  namespace: shopeasy-dev
+
+roleRef:
+  kind: Role
+  name: shopeasy-role
+  apiGroup: rbac.authorization.k8s.io
